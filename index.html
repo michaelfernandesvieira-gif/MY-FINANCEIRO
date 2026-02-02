@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Meu Financeiro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1e40af;
+    }
+
+    .info {
+      margin-top: 20px;
+      padding: 15px;
+      background: #eef2ff;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .info strong {
+      color: #1e40af;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Controle Financeiro</h1>
+
+  <div class="card">
+
+    <h2>Adicionar Receita / Despesa</h2>
+
+    <label>Tipo</label>
+    <select id="tipo">
+      <option value="receita">Receita</option>
+      <option value="despesa">Despesa</option>
+    </select>
+
+    <label>Descrição</label>
+    <input type="text" id="descricao" placeholder="Ex: Mercado, Salário">
+
+    <label>Valor (R$)</label>
+    <input type="number" id="valor" step="0.01">
+
+    <label>Data</label>
+    <input type="date" id="data">
+
+    <label>Forma de Pagamento</label>
+    <select id="pagamento">
+      <option value="dinheiro">Dinheiro</option>
+      <option value="pix">PIX</option>
+      <option value="debito">Débito</option>
+      <option value="credito">Crédito</option>
+    </select>
+
+    <button onclick="salvarLancamento()">Salvar</button>
+
+    <!-- INFORMATIVO DOS CARTÕES -->
+    <div class="info">
+      💳 <strong>Vencimento dos Cartões</strong><br><br>
+      Nubank: vence dia <strong>05</strong><br>
+      Itaú: vence dia <strong>10</strong><br>
+      Santander: vence dia <strong>15</strong>
+    </div>
+
+  </div>
+
+  <script>
+    function salvarLancamento() {
+      const lancamento = {
+        tipo: document.getElementById('tipo').value,
+        descricao: document.getElementById('descricao').value,
+        valor: document.getElementById('valor').value,
+        data: document.getElementById('data').value,
+        pagamento: document.getElementById('pagamento').value
+      };
+
+      let lancamentos = JSON.parse(localStorage.getItem('lancamentos')) || [];
+      lancamentos.push(lancamento);
+      localStorage.setItem('lancamentos', JSON.stringify(lancamentos));
+
+      alert('Lançamento salvo com sucesso!');
+
+      document.getElementById('descricao').value = '';
+      document.getElementById('valor').value = '';
+      document.getElementById('data').value = '';
+    }
+  </script>
+
+</body>
+</html>
